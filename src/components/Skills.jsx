@@ -60,23 +60,23 @@ export default function Skills() {
           <SectionHeading
             icon={LuWrench}
             title="Tools & Skills"
-            kicker="The software and methods behind the drawings, schedules, and estimates."
+            kicker="The software and methods behind the drawings, schedules and estimates"
           />
         </Reveal>
         <div className="grid gap-5 lg:grid-cols-3">
           {groups.map((group, gi) => (
             <Reveal key={group.title} delay={gi * 0.08}>
-              <div className="h-full rounded-2xl border border-line bg-card p-6 shadow-card transition-all hover:-translate-y-1 hover:shadow-lift sm:p-7">
-                <h3 className="mb-5 font-display text-lg font-bold text-ink">
+              <div className="h-full rounded-2xl border border-line bg-card p-6 shadow-card sm:p-7">
+                <h3 className="mb-5 font-display text-lg font-semibold text-ink">
                   {group.title}
                 </h3>
                 <ul className="space-y-2.5">
                   {group.items.map((item) => (
                     <li
                       key={item.name}
-                      className="flex items-center gap-3 rounded-xl bg-base px-4 py-3 text-[15px] font-medium text-ink transition-colors hover:bg-amber-soft"
+                      className="flex items-center gap-3 rounded-lg bg-base px-4 py-3 text-[15px] text-ink transition-colors hover:bg-amber-soft"
                     >
-                      <item.icon size={18} className="shrink-0 text-amber" aria-hidden="true" />
+                      <item.icon size={18} className="shrink-0 text-amber-deep" aria-hidden="true" />
                       {item.name}
                     </li>
                   ))}
@@ -87,14 +87,14 @@ export default function Skills() {
         </div>
         <Reveal delay={0.1}>
           <div className="mt-5 flex flex-col gap-4 rounded-2xl border border-line bg-card p-6 shadow-card sm:flex-row sm:items-center sm:gap-8 sm:p-7">
-            <span className="flex items-center gap-2.5 font-display text-lg font-bold text-ink">
-              <LuLanguages size={20} className="text-amber" aria-hidden="true" />
+            <span className="flex items-center gap-2.5 font-display text-lg font-semibold text-ink">
+              <LuLanguages size={18} className="text-amber-deep" aria-hidden="true" />
               Languages
             </span>
             <ul className="flex flex-wrap gap-x-8 gap-y-2 text-[15px] text-slate">
               {profile.languages.map((l) => (
                 <li key={l.name}>
-                  <span className="font-semibold text-ink">{l.name}</span> — {l.level}
+                  <span className="font-medium text-ink">{l.name}</span> · {l.level}
                 </li>
               ))}
             </ul>

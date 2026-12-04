@@ -3,9 +3,9 @@ export default function SectionHeading({ icon: Icon, title, kicker }) {
     <div className="mb-10">
       <div className="flex items-center gap-3.5">
         <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-amber-soft text-amber">
-          <Icon size={22} strokeWidth={2.2} aria-hidden="true" />
+          <Icon size={20} aria-hidden="true" />
         </span>
-        <h2 className="font-display text-3xl font-bold tracking-tight text-ink sm:text-4xl">
+        <h2 className="font-display text-3xl font-semibold tracking-tight text-ink sm:text-4xl">
           {title}
         </h2>
       </div>

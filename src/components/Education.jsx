@@ -13,7 +13,7 @@ export default function Education() {
           <SectionHeading
             icon={LuGraduationCap}
             title="Education"
-            kicker="From DAE Civil Technology to a BSc in Civil Engineering."
+            kicker="From DAE Civil Technology to a BSc in Civil Engineering"
           />
         </Reveal>
         <div className="grid gap-5 lg:grid-cols-[1.35fr_1fr]">
@@ -22,13 +22,13 @@ export default function Education() {
               const Icon = eduIcons[i % eduIcons.length];
               return (
                 <Reveal key={e.degree} delay={i * 0.07}>
-                  <div className="flex gap-5 rounded-2xl border border-line bg-card p-6 shadow-card transition-all hover:-translate-y-1 hover:shadow-lift sm:gap-6 sm:p-7">
-                    <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-amber-soft text-amber">
-                      <Icon size={22} aria-hidden="true" />
+                  <div className="flex gap-5 rounded-2xl border border-line bg-card p-6 shadow-card transition-colors hover:border-amber/40 sm:gap-6 sm:p-7">
+                    <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-amber-soft text-amber-deep">
+                      <Icon size={20} aria-hidden="true" />
                     </span>
                     <div>
-                      <p className="text-sm font-semibold text-amber-deep">{e.period}</p>
-                      <h3 className="mt-1 font-display text-lg font-bold text-ink sm:text-xl">
+                      <p className="text-sm font-medium text-amber-deep">{e.period}</p>
+                      <h3 className="mt-1 font-display text-lg font-semibold text-ink sm:text-xl">
                         {e.degree}
                       </h3>
                       <p className="mt-0.5 text-slate">{e.school}</p>
@@ -43,15 +43,15 @@ export default function Education() {
           </div>
           <Reveal delay={0.12}>
             <div className="h-full rounded-2xl border border-line bg-card p-6 shadow-card sm:p-7">
-              <h3 className="mb-5 font-display text-lg font-bold text-ink">
+              <h3 className="mb-5 font-display text-lg font-semibold text-ink">
                 Certifications & Seminars
               </h3>
               <ul className="space-y-4">
                 {certifications.map((c) => (
                   <li key={c.name} className="flex gap-3.5">
-                    <LuAward size={18} className="mt-0.5 shrink-0 text-amber" aria-hidden="true" />
+                    <LuAward size={18} className="mt-0.5 shrink-0 text-amber-deep" aria-hidden="true" />
                     <div>
-                      <p className="text-sm font-semibold text-amber-deep">{c.year}</p>
+                      <p className="text-sm font-medium text-amber-deep">{c.year}</p>
                       <p className="text-sm leading-relaxed text-slate">{c.name}</p>
                     </div>
                   </li>

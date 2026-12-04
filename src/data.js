@@ -1,18 +1,18 @@
 export const profile = {
   name: "Usama Alam",
   role: "Civil Engineer",
-  credentials: "BSc Civil Engineering · PEC Registered (CIVIL/081975)",
+  credentials: "BSc Civil Engineering · PEC Registered Engineer",
   location: "Abbottabad, Khyber Pakhtunkhwa, Pakistan",
   email: "alamusama36@gmail.com",
   phone: "+92 314 8041581",
   about: [
-    "I'm a civil engineering graduate from COMSATS University Islamabad (Abbottabad Campus) with hands-on trainee experience on live construction projects — site supervision, quantity surveying, BOQ preparation, cost estimation, and quality control.",
-    "My final year research on cementless plastic–sand paver blocks was presented at the 8th Conference on Sustainability in Civil Engineering (CSCE '26). I'm now looking toward a Master's in construction management or civil engineering, focused on project planning, cost control, BIM, and infrastructure development.",
+    "I'm a civil engineering graduate from COMSATS University Islamabad, Abbottabad Campus, with trainee experience on live construction projects: site supervision, quantity surveying, BOQ preparation, cost estimation and quality control.",
+    "My final year research on cementless plastic–sand paver blocks was presented at the 8th Conference on Sustainability in Civil Engineering (CSCE '26). I'm now preparing for a Master's in construction management or civil engineering, with a focus on project planning, cost control, BIM and infrastructure development.",
   ],
   languages: [
-    { name: "Urdu", level: "Mother tongue" },
-    { name: "English", level: "Fluent — university medium of instruction" },
-    { name: "Pashto", level: "Fluent" },
+    { name: "Pashto", level: "Mother tongue" },
+    { name: "Urdu", level: "Fluent" },
+    { name: "English", level: "Fluent, university medium of instruction" },
   ],
 };
 
@@ -20,11 +20,11 @@ export const experience = [
   {
     period: "Jan 2026 — Mar 2026",
     role: "Trainee",
-    org: "Rustum Associates — Dynamic Constructions JV",
+    org: "Rustum Associates–Dynamic Constructions JV",
     place: "Islamabad",
     points: [
-      "Assisted with site supervision, project planning, quantity surveying, BOQ preparation, cost estimation, and quality control on active construction projects.",
-      "Coordinated with project teams and vendors; supervised material testing and construction activities for conformance with approved drawings and specifications.",
+      "Assisted with site supervision, project planning, quantity surveying, BOQ preparation, cost estimation and quality control on active construction projects.",
+      "Coordinated with project teams and vendors, and supervised material testing and construction work against approved drawings and specifications.",
     ],
   },
   {
@@ -33,8 +33,8 @@ export const experience = [
     org: "Communication & Works Department",
     place: "Abbottabad",
     points: [
-      "Supported construction supervision, quantity estimation, and BOQ preparation.",
-      "Reviewed architectural and structural drawings; assisted with site coordination and material estimation.",
+      "Supported construction supervision, quantity estimation and BOQ preparation.",
+      "Reviewed architectural and structural drawings, and assisted with site coordination and material estimation.",
     ],
   },
   {
@@ -43,7 +43,7 @@ export const experience = [
     org: "COMSATS University Islamabad",
     place: "Township, Abbottabad",
     points: [
-      "Land surveying methods: levelling, traversing, contouring, and total station operation.",
+      "Land surveying methods: levelling, traversing, contouring and total station operation.",
     ],
   },
 ];
@@ -52,7 +52,7 @@ export const research = {
   title: "Cementless Plastic–Sand Paver Blocks with Polypropylene Fibres",
   subtitle: "Final Year Design Project · COMSATS University Islamabad, 2025–2026",
   description:
-    "Studied the compressive strength and freeze–thaw durability of paver blocks made with recycled HDPE as binder and fine aggregate, reinforced with 12 mm polypropylene fibres at 0.3%, 0.6%, and 0.9% dosages — a cementless, sustainable alternative for paving.",
+    "Studied the compressive strength and freeze–thaw durability of paver blocks made with recycled HDPE as binder and fine aggregate, reinforced with 12 mm polypropylene fibres at 0.3%, 0.6% and 0.9% dosages. The result is a cementless, sustainable alternative for paving.",
   stats: [
     { value: "18.23", unit: "MPa", label: "Compressive strength achieved" },
     { value: "0", unit: "% cement", label: "Recycled HDPE used as binder" },

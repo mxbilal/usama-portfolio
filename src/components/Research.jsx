@@ -14,13 +14,13 @@ export default function Research() {
           <SectionHeading
             icon={LuFlaskConical}
             title="Research"
-            kicker="Final year design project, presented at CSCE '26 — sustainable paving without cement."
+            kicker="Final year design project, presented at CSCE '26: sustainable paving without cement"
           />
         </Reveal>
         <Reveal>
           <div className="overflow-hidden rounded-2xl border border-line bg-card shadow-card">
             <div className="px-6 pb-2 pt-7 sm:px-10 sm:pt-9">
-              <h3 className="max-w-3xl font-display text-2xl font-bold leading-snug tracking-tight text-ink sm:text-3xl">
+              <h3 className="max-w-3xl font-display text-2xl font-semibold leading-snug tracking-tight text-ink sm:text-3xl">
                 {research.title}
               </h3>
               <p className="mt-2 text-sm text-slate">{research.subtitle}</p>
@@ -37,8 +37,8 @@ export default function Research() {
                     transition={{ delay: 0.1 + i * 0.1, duration: 0.5, ease: "easeOut" }}
                     className="rounded-xl bg-base p-5"
                   >
-                    <Icon size={22} className="text-amber" aria-hidden="true" />
-                    <p className="mt-3 font-display text-4xl font-extrabold tracking-tight text-ink">
+                    <Icon size={20} className="text-amber-deep" aria-hidden="true" />
+                    <p className="mt-3 font-display text-4xl font-semibold tabular-nums tracking-tight text-ink">
                       {s.value}
                       <span className="ml-1 text-base font-semibold text-slate">{s.unit}</span>
                     </p>

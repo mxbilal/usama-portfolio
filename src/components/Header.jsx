@@ -16,10 +16,10 @@ export default function Header() {
     <header className="sticky top-0 z-50 border-b border-line/80 bg-base/85 backdrop-blur-md">
       <div className="mx-auto flex max-w-6xl items-center justify-between px-5 py-4 sm:px-8">
         <a href="#top" className="flex items-center gap-2.5">
-          <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-amber text-white">
-            <LuHardHat size={19} aria-hidden="true" />
+          <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-ink text-white">
+            <LuHardHat size={18} aria-hidden="true" />
           </span>
-          <span className="font-display text-lg font-bold tracking-tight text-ink">
+          <span className="font-display text-lg font-semibold tracking-tight text-ink">
             Usama Alam
           </span>
         </a>
@@ -31,7 +31,7 @@ export default function Header() {
           ))}
           <a
             href="#contact"
-            className="rounded-full bg-ink px-5 py-2 text-sm font-semibold text-white transition-all hover:bg-amber"
+            className="rounded-lg bg-ink px-5 py-2 text-sm font-medium text-white transition-colors hover:bg-amber-deep"
           >
             Contact
           </a>
@@ -67,7 +67,7 @@ export default function Header() {
                   <a
                     href={l.href}
                     onClick={() => setOpen(false)}
-                    className="block py-3 font-display text-lg font-semibold text-ink transition-colors hover:text-amber"
+                    className="block py-3 font-display text-lg font-medium text-ink transition-colors hover:text-amber-deep"
                   >
                     {l.label}
                   </a>
