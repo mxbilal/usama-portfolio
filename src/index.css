@@ -1,0 +1,44 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply bg-base text-ink font-body antialiased;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+::selection {
+  background: #c77b1e;
+  color: #fff;
+}
+
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid #c77b1e;
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* soft warm glow used behind the hero */
+.hero-glow {
+  background: radial-gradient(
+    ellipse 60% 55% at 70% 20%,
+    rgba(199, 123, 30, 0.14),
+    transparent 70%
+  );
+}

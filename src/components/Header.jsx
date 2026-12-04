@@ -1,0 +1,82 @@
+import { useState } from "react";
+import { motion, AnimatePresence } from "framer-motion";
+import { LuHardHat } from "react-icons/lu";
+
+const links = [
+  { href: "#experience", label: "Experience" },
+  { href: "#research", label: "Research" },
+  { href: "#skills", label: "Skills" },
+  { href: "#education", label: "Education" },
+];
+
+export default function Header() {
+  const [open, setOpen] = useState(false);
+
+  return (
+    <header className="sticky top-0 z-50 border-b border-line/80 bg-base/85 backdrop-blur-md">
+      <div className="mx-auto flex max-w-6xl items-center justify-between px-5 py-4 sm:px-8">
+        <a href="#top" className="flex items-center gap-2.5">
+          <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-amber text-white">
+            <LuHardHat size={19} aria-hidden="true" />
+          </span>
+          <span className="font-display text-lg font-bold tracking-tight text-ink">
+            Usama Alam
+          </span>
+        </a>
+        <nav className="hidden items-center gap-7 text-[15px] font-medium text-slate md:flex">
+          {links.map((l) => (
+            <a key={l.href} href={l.href} className="transition-colors hover:text-ink">
+              {l.label}
+            </a>
+          ))}
+          <a
+            href="#contact"
+            className="rounded-full bg-ink px-5 py-2 text-sm font-semibold text-white transition-all hover:bg-amber"
+          >
+            Contact
+          </a>
+        </nav>
+        <button
+          type="button"
+          onClick={() => setOpen((v) => !v)}
+          aria-expanded={open}
+          aria-label={open ? "Close menu" : "Open menu"}
+          className="flex h-10 w-10 flex-col items-center justify-center gap-[5px] rounded-lg border border-line bg-card md:hidden"
+        >
+          <span
+            className={`h-[2px] w-5 rounded bg-ink transition-transform ${open ? "translate-y-[7px] rotate-45" : ""}`}
+          />
+          <span className={`h-[2px] w-5 rounded bg-ink transition-opacity ${open ? "opacity-0" : ""}`} />
+          <span
+            className={`h-[2px] w-5 rounded bg-ink transition-transform ${open ? "-translate-y-[7px] -rotate-45" : ""}`}
+          />
+        </button>
+      </div>
+      <AnimatePresence>
+        {open && (
+          <motion.nav
+            initial={{ height: 0, opacity: 0 }}
+            animate={{ height: "auto", opacity: 1 }}
+            exit={{ height: 0, opacity: 0 }}
+            transition={{ duration: 0.25, ease: "easeOut" }}
+            className="overflow-hidden border-t border-line md:hidden"
+          >
+            <ul className="flex flex-col px-5 py-3">
+              {[...links, { href: "#contact", label: "Contact" }].map((l) => (
+                <li key={l.href}>
+                  <a
+                    href={l.href}
+                    onClick={() => setOpen(false)}
+                    className="block py-3 font-display text-lg font-semibold text-ink transition-colors hover:text-amber"
+                  >
+                    {l.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </motion.nav>
+        )}
+      </AnimatePresence>
+    </header>
+  );
+}
