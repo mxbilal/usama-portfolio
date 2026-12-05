@@ -19,7 +19,7 @@ export const profile = {
 export const experience = [
   {
     period: "Jan 2026 — Mar 2026",
-    role: "Trainee",
+    role: "Trainee Site Engineer",
     org: "Rustum Associates–Dynamic Constructions JV",
     place: "Islamabad",
     points: [
