@@ -81,12 +81,6 @@ export const education = [
     detail:
       "Grade A · IBCC-attested as equivalent to HSSC (Pre-Engineering).",
   },
-  {
-    period: "2019",
-    degree: "Secondary School Certificate, Science",
-    school: "Islamia English Medium School & College, Maneri, Swabi",
-    detail: "",
-  },
 ];
 
 export const certifications = [

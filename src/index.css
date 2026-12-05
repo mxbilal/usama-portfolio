@@ -17,11 +17,9 @@ html {
 body {
   @apply bg-base text-ink font-body antialiased;
   background-image:
-    linear-gradient(to right, rgba(20, 25, 24, 0.04) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(20, 25, 24, 0.04) 1px, transparent 1px),
-    radial-gradient(1000px 560px at 92% -4%, rgba(15, 76, 58, 0.08), transparent 60%),
-    radial-gradient(850px 520px at -6% 42%, rgba(196, 93, 44, 0.07), transparent 60%);
-  background-size: 48px 48px, 48px 48px, 100% 100%, 100% 100%;
+    radial-gradient(1100px 600px at 88% -8%, rgba(56, 189, 248, 0.14), transparent 60%),
+    radial-gradient(900px 600px at -8% 38%, rgba(59, 130, 246, 0.10), transparent 60%),
+    radial-gradient(900px 600px at 100% 85%, rgba(56, 189, 248, 0.08), transparent 60%);
   background-attachment: fixed;
 }
 
@@ -38,13 +36,13 @@ body {
 }
 
 ::selection {
-  background: #0f4c3a;
-  color: #f5f2eb;
+  background: #38bdf8;
+  color: #0a1220;
 }
 
 a:focus-visible,
 button:focus-visible {
-  outline: 2px solid #c45d2c;
+  outline: 2px solid #38bdf8;
   outline-offset: 3px;
   border-radius: 4px;
 }

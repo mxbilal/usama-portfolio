@@ -12,7 +12,6 @@ export default function Education() {
         <Reveal>
           <SectionHeading
             icon={LuGraduationCap}
-            index="04"
             title="Education"
             kicker="From DAE Civil Technology to a BSc in Civil Engineering"
           />
@@ -23,18 +22,16 @@ export default function Education() {
               const Icon = eduIcons[i % eduIcons.length];
               return (
                 <Reveal key={e.degree} delay={i * 0.07}>
-                  <div className="flex gap-5 rounded-2xl border border-line bg-card p-6 shadow-card transition-colors hover:border-forest/40 sm:gap-6 sm:p-7">
-                    <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-forest/20 bg-forest-soft text-forest">
+                  <div className="flex gap-5 rounded-2xl border border-line bg-card p-6 shadow-card transition-colors hover:border-amber/40 sm:gap-6 sm:p-7">
+                    <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-amber-soft text-amber-deep">
                       <Icon size={20} aria-hidden="true" />
                     </span>
                     <div>
-                      <span className="inline-flex rounded-md bg-surface px-2.5 py-0.5 font-mono text-xs font-medium text-terracotta">
-                        {e.period}
-                      </span>
-                      <h3 className="mt-2 font-display text-lg font-bold text-ink sm:text-xl">
+                      <p className="text-sm font-medium text-amber-deep">{e.period}</p>
+                      <h3 className="mt-1 font-display text-lg font-semibold text-ink sm:text-xl">
                         {e.degree}
                       </h3>
-                      <p className="mt-0.5 font-medium text-slate">{e.school}</p>
+                      <p className="mt-0.5 text-slate">{e.school}</p>
                       {e.detail && (
                         <p className="mt-2 text-sm leading-relaxed text-slate">{e.detail}</p>
                       )}
@@ -46,23 +43,16 @@ export default function Education() {
           </div>
           <Reveal delay={0.12}>
             <div className="h-full rounded-2xl border border-line bg-card p-6 shadow-card sm:p-7">
-              <div className="mb-5 flex items-center justify-between border-b border-line/70 pb-3.5">
-                <h3 className="font-display text-lg font-bold text-ink">
-                  Certifications & Seminars
-                </h3>
-                <span className="font-mono text-[10px] font-medium uppercase tracking-widest text-terracotta">
-                  CREDENTIALS
-                </span>
-              </div>
+              <h3 className="mb-5 font-display text-lg font-semibold text-ink">
+                Certifications & Seminars
+              </h3>
               <ul className="space-y-4">
                 {certifications.map((c) => (
                   <li key={c.name} className="flex gap-3.5">
-                    <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-terracotta-soft text-terracotta">
-                      <LuAward size={16} aria-hidden="true" />
-                    </span>
+                    <LuAward size={18} className="mt-0.5 shrink-0 text-amber-deep" aria-hidden="true" />
                     <div>
-                      <p className="font-mono text-xs font-semibold text-forest">{c.year}</p>
-                      <p className="mt-0.5 text-sm leading-relaxed text-slate">{c.name}</p>
+                      <p className="text-sm font-medium text-amber-deep">{c.year}</p>
+                      <p className="text-sm leading-relaxed text-slate">{c.name}</p>
                     </div>
                   </li>
                 ))}

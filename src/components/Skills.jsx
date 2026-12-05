@@ -14,11 +14,13 @@ import SectionHeading from "./SheetHeading.jsx";
 import Reveal from "./Reveal.jsx";
 import { profile } from "../data.js";
 
-// Logo tile fallback: brand colour + letters when no official logo file loads.
-function Tile({ bg, text, size = 38 }) {
+// Logo tile: brand colour + letters (used where no official icon is bundled).
+// To use an official logo image instead, place the file in public/ and set
+// logo: "/etabs.png" (or "/logos/excel.png") on that item below.
+function Tile({ bg, text, size = 36 }) {
   return (
     <span
-      className="flex shrink-0 items-center justify-center rounded-lg font-display font-bold text-white shadow-sm"
+      className="flex shrink-0 items-center justify-center rounded-md font-display font-bold text-white"
       style={{ background: bg, width: size, height: size, fontSize: text.length > 2 ? 11 : 17 }}
       aria-hidden="true"
     >
@@ -29,11 +31,12 @@ function Tile({ bg, text, size = 38 }) {
 
 function Logo({ item }) {
   const [failed, setFailed] = useState(false);
+  // If the logo file fails to load, fall back to the tile below.
   if (item.logo && !failed) {
     return (
       <span
-        className={`flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-lg shadow-sm ring-1 ring-line ${
-          item.logoBg ? "bg-white p-1.5" : ""
+        className={`flex h-9 w-9 shrink-0 items-center justify-center overflow-hidden rounded-md shadow-sm ring-1 ring-line ${
+          item.logoBg ? "bg-white p-1" : ""
         }`}
       >
         <img
@@ -48,24 +51,19 @@ function Logo({ item }) {
   if (item.brandIcon) {
     const I = item.brandIcon;
     return (
-      <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-white shadow-sm ring-1 ring-line">
+      <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-md bg-white shadow-sm ring-1 ring-line">
         <I size={22} color={item.color} aria-hidden="true" />
       </span>
     );
   }
   if (item.tile) return <Tile bg={item.tile.bg} text={item.tile.text} />;
   const I = item.icon;
-  return (
-    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-forest-soft text-forest">
-      <I size={18} aria-hidden="true" />
-    </span>
-  );
+  return <I size={18} className="shrink-0 text-amber-deep" aria-hidden="true" />;
 }
 
 const groups = [
   {
     title: "Design & Analysis",
-    tag: "CAD / BIM / SCHEDULING",
     items: [
       { brandIcon: SiAutocad, color: "#E51050", name: "AutoCAD" },
       { brandIcon: SiAutodeskrevit, color: "#186BFF", name: "Revit" },
@@ -76,7 +74,6 @@ const groups = [
   },
   {
     title: "Planning & Estimation",
-    tag: "FIELD & COST CONTROL",
     items: [
       { icon: LuRuler, name: "Quantity take-off" },
       { icon: LuClipboardList, name: "BOQ preparation" },
@@ -88,16 +85,10 @@ const groups = [
   },
   {
     title: "Office",
-    tag: "MICROSOFT 365",
     items: [
       { tile: { bg: "#107C41", text: "X" }, name: "Microsoft Excel", logo: "/excel.svg", logoBg: true },
       { tile: { bg: "#185ABD", text: "W" }, name: "Microsoft Word", logo: "/word.svg", logoBg: true },
-      {
-        tile: { bg: "#C43E1C", text: "P" },
-        name: "Microsoft PowerPoint",
-        logo: "/powerpoint.svg",
-        logoBg: true,
-      },
+      { tile: { bg: "#C43E1C", text: "P" }, name: "Microsoft PowerPoint", logo: "/powerpoint.svg", logoBg: true },
     ],
   },
 ];
@@ -109,7 +100,6 @@ export default function Skills() {
         <Reveal>
           <SectionHeading
             icon={LuWrench}
-            index="03"
             title="Tools & Skills"
             kicker="The software and methods behind the drawings, schedules and estimates"
           />
@@ -118,22 +108,17 @@ export default function Skills() {
           {groups.map((group, gi) => (
             <Reveal key={group.title} delay={gi * 0.08}>
               <div className="h-full rounded-2xl border border-line bg-card p-6 shadow-card sm:p-7">
-                <div className="mb-5 flex items-center justify-between gap-2 border-b border-line/70 pb-3.5">
-                  <h3 className="font-display text-lg font-bold text-ink">
-                    {group.title}
-                  </h3>
-                  <span className="font-mono text-[10px] font-medium uppercase tracking-widest text-terracotta">
-                    {group.tag}
-                  </span>
-                </div>
+                <h3 className="mb-5 font-display text-lg font-semibold text-ink">
+                  {group.title}
+                </h3>
                 <ul className="space-y-2.5">
                   {group.items.map((item) => (
                     <li
                       key={item.name}
-                      className="flex items-center gap-3.5 rounded-xl border border-transparent bg-surface/75 px-3.5 py-2.5 text-[15px] font-medium text-ink transition-all hover:border-forest/25 hover:bg-forest-soft/60"
+                      className="flex items-center gap-3 rounded-lg bg-base px-4 py-3 text-[15px] text-ink transition-colors hover:bg-amber-soft"
                     >
                       <Logo item={item} />
-                      <span>{item.name}</span>
+                      {item.name}
                     </li>
                   ))}
                 </ul>
@@ -143,16 +128,14 @@ export default function Skills() {
         </div>
         <Reveal delay={0.1}>
           <div className="mt-5 flex flex-col gap-4 rounded-2xl border border-line bg-card p-6 shadow-card sm:flex-row sm:items-center sm:gap-8 sm:p-7">
-            <span className="flex items-center gap-2.5 font-display text-lg font-bold text-ink">
-              <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-terracotta-soft text-terracotta">
-                <LuLanguages size={18} aria-hidden="true" />
-              </span>
+            <span className="flex items-center gap-2.5 font-display text-lg font-semibold text-ink">
+              <LuLanguages size={18} className="text-amber-deep" aria-hidden="true" />
               Languages
             </span>
             <ul className="flex flex-wrap gap-x-8 gap-y-2 text-[15px] text-slate">
               {profile.languages.map((l) => (
                 <li key={l.name}>
-                  <span className="font-semibold text-ink">{l.name}</span> · {l.level}
+                  <span className="font-medium text-ink">{l.name}</span> · {l.level}
                 </li>
               ))}
             </ul>

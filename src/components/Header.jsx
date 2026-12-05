@@ -3,10 +3,10 @@ import { motion, AnimatePresence } from "framer-motion";
 import { LuHardHat } from "react-icons/lu";
 
 const links = [
-  { href: "#experience", num: "01", label: "Experience" },
-  { href: "#research", num: "02", label: "Research" },
-  { href: "#skills", num: "03", label: "Skills" },
-  { href: "#education", num: "04", label: "Education" },
+  { href: "#experience", label: "Experience" },
+  { href: "#research", label: "Research" },
+  { href: "#skills", label: "Skills" },
+  { href: "#education", label: "Education" },
 ];
 
 export default function Header() {
@@ -22,49 +22,35 @@ export default function Header() {
   }, [open]);
 
   return (
-    <header className="sticky top-0 z-50 border-b border-line bg-base/90 backdrop-blur-md">
-      <div className="mx-auto flex max-w-[88rem] items-center justify-between px-5 py-3.5 sm:px-8 lg:px-12">
-        <a href="#top" className="group flex items-center gap-3">
-          <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-forest text-[#F5F2EB] shadow-sm transition-transform group-hover:scale-105">
-            <LuHardHat size={19} aria-hidden="true" />
+    <header className="sticky top-0 z-50 border-b border-line/80 bg-base/85 backdrop-blur-md">
+      <div className="mx-auto flex max-w-[88rem] items-center justify-between px-5 py-4 sm:px-8 lg:px-12">
+        <a href="#top" className="flex items-center gap-2.5">
+          <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-amber text-[#0A1220]">
+            <LuHardHat size={18} aria-hidden="true" />
           </span>
-          <div className="leading-tight">
-            <span className="block font-display text-base font-bold tracking-tight text-ink sm:text-lg">
-              Engr. Usama Alam
-            </span>
-            <span className="hidden font-mono text-[11px] uppercase tracking-widest text-slate sm:block">
-              BSc Civil · PEC Registered
-            </span>
-          </div>
+          <span className="font-display text-lg font-semibold tracking-tight text-ink">
+            Engr. Usama Alam
+          </span>
         </a>
-
         <nav className="hidden items-center gap-7 text-[15px] font-medium text-slate md:flex">
           {links.map((l) => (
-            <a
-              key={l.href}
-              href={l.href}
-              className="group inline-flex items-baseline gap-1.5 transition-colors hover:text-ink"
-            >
-              <span className="font-mono text-[11px] text-terracotta opacity-75 transition-opacity group-hover:opacity-100">
-                {l.num}
-              </span>
-              <span>{l.label}</span>
+            <a key={l.href} href={l.href} className="transition-colors hover:text-ink">
+              {l.label}
             </a>
           ))}
           <a
             href="#contact"
-            className="rounded-xl bg-forest px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-forest-deep"
+            className="rounded-lg bg-white px-5 py-2 text-sm font-medium text-[#0A1220] transition-colors hover:bg-sky-100"
           >
             Contact
           </a>
         </nav>
-
         <button
           type="button"
           onClick={() => setOpen((v) => !v)}
           aria-expanded={open}
           aria-label={open ? "Close menu" : "Open menu"}
-          className="flex h-10 w-10 flex-col items-center justify-center gap-[5px] rounded-xl border border-line bg-card md:hidden"
+          className="flex h-10 w-10 flex-col items-center justify-center gap-[5px] rounded-lg border border-line bg-card md:hidden"
         >
           <span
             className={`h-[2px] w-5 rounded bg-ink transition-transform ${open ? "translate-y-[7px] rotate-45" : ""}`}
@@ -75,7 +61,6 @@ export default function Header() {
           />
         </button>
       </div>
-
       <AnimatePresence>
         {open && (
           <motion.nav
@@ -83,17 +68,16 @@ export default function Header() {
             animate={{ height: "auto", opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
             transition={{ duration: 0.25, ease: "easeOut" }}
-            className="overflow-hidden border-t border-line bg-card md:hidden"
+            className="overflow-hidden border-t border-line md:hidden"
           >
             <ul className="flex flex-col px-5 py-3">
-              {[...links, { href: "#contact", num: "05", label: "Contact" }].map((l) => (
+              {[...links, { href: "#contact", label: "Contact" }].map((l) => (
                 <li key={l.href}>
                   <a
                     href={l.href}
                     onClick={() => setOpen(false)}
-                    className="flex items-center gap-3 py-3 font-display text-lg font-medium text-ink transition-colors hover:text-terracotta"
+                    className="block py-3 font-display text-lg font-medium text-ink transition-colors hover:text-amber-deep"
                   >
-                    <span className="font-mono text-xs text-terracotta">{l.num}</span>
                     {l.label}
                   </a>
                 </li>
