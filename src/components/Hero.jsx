@@ -1,4 +1,4 @@
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import {
   LuBadgeCheck,
   LuHardHat,
@@ -25,8 +25,21 @@ const focus = [
 ];
 
 export default function Hero() {
+  const reduce = useReducedMotion();
   return (
     <section id="top" className="relative overflow-hidden">
+      <motion.div
+        aria-hidden="true"
+        className="pointer-events-none absolute -right-24 -top-24 h-96 w-96 rounded-full bg-amber/15 blur-3xl"
+        animate={reduce ? {} : { x: [0, -30, 0], y: [0, 24, 0] }}
+        transition={{ duration: 14, repeat: Infinity, ease: "easeInOut" }}
+      />
+      <motion.div
+        aria-hidden="true"
+        className="pointer-events-none absolute -left-24 bottom-0 h-80 w-80 rounded-full bg-amber/10 blur-3xl"
+        animate={reduce ? {} : { x: [0, 28, 0], y: [0, -20, 0] }}
+        transition={{ duration: 16, repeat: Infinity, ease: "easeInOut" }}
+      />
       <div className="relative mx-auto grid max-w-6xl items-center gap-14 px-5 pb-16 pt-14 sm:px-8 sm:pt-20 lg:grid-cols-[1.35fr_1fr] lg:pb-24">
         <div>
           <motion.div
@@ -114,11 +127,22 @@ export default function Hero() {
           transition={{ delay: 0.35, duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
           className="relative mx-auto w-64 sm:w-80"
         >
-          <img
-            src="/usama.jpg"
-            alt="Portrait of Usama Alam"
-            className="relative w-full rounded-2xl object-cover shadow-lift"
+          <div
+            aria-hidden="true"
+            className="absolute -inset-3 animate-spinSlow rounded-[1.6rem] bg-[conic-gradient(from_0deg,#1F5FA8,transparent_40%,#1F5FA8_60%,transparent)] opacity-40 blur-md"
           />
+          <motion.div
+            animate={reduce ? {} : { y: [0, -10, 0] }}
+            transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
+            whileHover={{ scale: 1.03, rotate: -1 }}
+            className="relative"
+          >
+            <img
+              src="/usama.jpg"
+              alt="Portrait of Usama Alam"
+              className="relative w-full rounded-2xl border-4 border-white object-cover shadow-lift"
+            />
+          </motion.div>
           <div className="absolute -bottom-5 left-1/2 flex -translate-x-1/2 items-center gap-2 whitespace-nowrap rounded-lg border border-line bg-card px-4 py-2.5 text-sm font-medium text-ink shadow-card">
             <LuMapPin size={16} className="text-amber-deep" aria-hidden="true" />
             Abbottabad, Pakistan
