@@ -101,7 +101,7 @@ export const education = [
     degree: "Diploma of Associate Engineer (DAE), Civil Technology",
     school: "Government College of Technology, Abbottabad",
     detail:
-      "Grade A . IBCC-attested as equivalent to HSSC (Pre-Engineering).",
+      "Grade A  IBCC-attested as equivalent to HSSC (Pre-Engineering).",
   },
   {
     period: "2019",
