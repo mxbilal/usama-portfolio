@@ -115,6 +115,18 @@ export const certifications = [
   { year: "2026", name: "Generative AI Application Developer — UETIANS Lahore Endowment Foundation" },
   { year: "2026", name: "Specialization in Health, Safety & Environmental (HSE) Engineering" },
   { year: "2026", name: "Environment and Sustainability Training Program" },
+  {
+    year: "May 2025",
+    name: "Planning & Control with Oracle Primavera PPM Professional Specialization — Packt",
+    credentialId: "MI8K7RGRWJ0F",
+    url: "https://www.coursera.org/account/accomplishments/specialization/MI8K7RGRWJ0F",
+  },
+  {
+    year: "Jan 2025",
+    name: "Construction Project Management — Columbia University",
+    credentialId: "LLA3S3DUK94A",
+    url: "https://www.coursera.org/account/accomplishments/verify/LLA3S3DUK94A",
+  },
   { year: "2025", name: "Specialization in Project Management — planning, agile, cost & schedule, risk, quality" },
   { year: "2025", name: "Design of Sewerage Network Using SewerGEMS" },
   { year: "Certified", name: "Precast Structural System" },

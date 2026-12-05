@@ -1,4 +1,4 @@
-import { LuGraduationCap, LuSchool, LuLandmark, LuAward } from "react-icons/lu";
+import { LuGraduationCap, LuSchool, LuLandmark, LuAward, LuArrowUpRight } from "react-icons/lu";
 import SectionHeading from "./SheetHeading.jsx";
 import Reveal from "./Reveal.jsx";
 import { education, certifications } from "../data.js";
@@ -53,6 +53,17 @@ export default function Education() {
                     <div>
                       <p className="text-sm font-medium text-amber-deep">{c.year}</p>
                       <p className="text-sm leading-relaxed text-slate">{c.name}</p>
+                      {c.url && (
+                        <a
+                          href={c.url}
+                          target="_blank"
+                          rel="noreferrer"
+                          className="mt-1 inline-flex items-center gap-1 text-xs font-medium text-amber transition-colors hover:text-amber-deep"
+                        >
+                          Verify credential{c.credentialId ? ` · ID ${c.credentialId}` : ""}
+                          <LuArrowUpRight size={13} aria-hidden="true" />
+                        </a>
+                      )}
                     </div>
                   </li>
                 ))}
