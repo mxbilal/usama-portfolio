@@ -7,6 +7,7 @@ import {
   LuMapPin,
   LuArrowUpRight,
 } from "react-icons/lu";
+import { FaLinkedin } from "react-icons/fa";
 import { profile } from "../data.js";
 
 const fade = {
@@ -126,6 +127,15 @@ export default function Hero() {
               className="inline-flex items-center gap-2 rounded-lg border border-white/25 px-7 py-3.5 font-medium text-white transition-colors hover:border-sky-300 hover:text-sky-200"
             >
               See the research
+            </a>
+            <a
+              href={profile.linkedin}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center gap-2 rounded-lg border border-white/25 px-6 py-3.5 font-medium text-white transition-colors hover:border-sky-300 hover:text-sky-200"
+            >
+              <FaLinkedin size={18} className="text-sky-300" aria-hidden="true" />
+              LinkedIn
             </a>
           </motion.div>
         </div>

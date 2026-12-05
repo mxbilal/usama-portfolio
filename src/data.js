@@ -5,6 +5,7 @@ export const profile = {
   location: "Abbottabad, Khyber Pakhtunkhwa, Pakistan",
   email: "alamusama36@gmail.com",
   phone: "+92 314 8041581",
+  linkedin: "https://www.linkedin.com/in/engr-usama-alam-4b6393188/",
   about: [
     "I'm a civil engineering graduate from COMSATS University Islamabad, Abbottabad Campus, with trainee experience on live construction projects: site supervision, quantity surveying, BOQ preparation, cost estimation and quality control.",
     "My final year research on cementless plastic–sand paver blocks was presented at the 8th Conference on Sustainability in Civil Engineering (CSCE '26). I'm now preparing for a Master's in construction management or civil engineering, with a focus on project planning, cost control, BIM and infrastructure development.",
@@ -45,6 +46,33 @@ export const experience = [
     points: [
       "Land surveying methods: levelling, traversing, contouring and total station operation.",
     ],
+  },
+];
+
+export const projects = [
+  {
+    period: "May 2026 — Jul 2026",
+    title: "Quantity Surveying & Cost Estimation",
+    org: "COMSATS University Islamabad, Abbottabad Campus",
+    description:
+      "Performed quantity surveying and cost estimation for a residential building project, including measurement of construction components, estimation of building material quantities, preparation of Bills of Quantities (BOQ), and calculation of estimated construction costs.",
+    skills: ["Quantity Surveying", "Cost Estimation", "BOQ Preparation", "Quantity Take-off"],
+  },
+  {
+    period: "Nov 2025 — Dec 2025",
+    title: "Construction Project Scheduling",
+    org: "COMSATS University Islamabad, Abbottabad Campus",
+    description:
+      "Developed a construction project schedule using Primavera P6, including Work Breakdown Structure (WBS), activity sequencing, duration estimation, resource allocation, and project timeline development to organize construction activities and support execution.",
+    skills: ["Oracle Primavera P6", "Project Planning", "WBS", "Resource Allocation"],
+  },
+  {
+    period: "Apr 2025 — Jun 2025",
+    title: "Geotechnical Investigation & Foundation Design – Community Hall",
+    org: "COMSATS University Islamabad, Abbottabad Campus",
+    description:
+      "Conducted a geotechnical investigation and foundation design study for a two-storey community hall—evaluating soil properties, interpreting geotechnical investigation results, assessing soil bearing capacity, and developing a suitable foundation solution.",
+    skills: ["Geotechnical Engineering", "Foundation Design", "Site Investigation"],
   },
 ];
 
@@ -89,4 +117,7 @@ export const certifications = [
   { year: "2026", name: "Environment and Sustainability Training Program" },
   { year: "2025", name: "Specialization in Project Management — planning, agile, cost & schedule, risk, quality" },
   { year: "2025", name: "Design of Sewerage Network Using SewerGEMS" },
+  { year: "Certified", name: "Precast Structural System" },
+  { year: "Certified", name: "AutoCAD for Beginners: Drafting Blueprints and Schematics" },
+  { year: "Certified", name: "SketchUp: Modelling Simple 3D Objects" },
 ];

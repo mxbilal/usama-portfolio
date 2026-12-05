@@ -4,6 +4,7 @@ import { LuHardHat } from "react-icons/lu";
 
 const links = [
   { href: "#experience", label: "Experience" },
+  { href: "#projects", label: "Projects" },
   { href: "#research", label: "Research" },
   { href: "#skills", label: "Skills" },
   { href: "#education", label: "Education" },

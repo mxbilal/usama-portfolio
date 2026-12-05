@@ -1,4 +1,5 @@
 import { LuMail, LuPhone, LuMapPin, LuBadgeCheck } from "react-icons/lu";
+import { FaLinkedin } from "react-icons/fa";
 import Reveal from "./Reveal.jsx";
 import { profile } from "../data.js";
 
@@ -41,6 +42,15 @@ export default function Contact() {
                   <LuBadgeCheck size={16} className="text-amber" aria-hidden="true" />
                   PEC Registered Engineer
                 </span>
+                <a
+                  href={profile.linkedin}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center gap-2 transition-colors hover:text-white"
+                >
+                  <FaLinkedin size={16} className="text-amber" aria-hidden="true" />
+                  LinkedIn
+                </a>
               </div>
             </div>
           </div>

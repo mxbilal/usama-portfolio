@@ -7,6 +7,9 @@ import {
   LuNetwork,
   LuListChecks,
   LuLanguages,
+  LuLayers,
+  LuBuilding2,
+  LuSearchCheck,
 } from "react-icons/lu";
 import { useState } from "react";
 import { SiAutocad, SiAutodeskrevit } from "react-icons/si";
@@ -84,6 +87,14 @@ const groups = [
     ],
   },
   {
+    title: "Geotechnical & Field",
+    items: [
+      { icon: LuLayers, name: "Geotechnical engineering" },
+      { icon: LuBuilding2, name: "Foundation design" },
+      { icon: LuSearchCheck, name: "Site investigation" },
+    ],
+  },
+  {
     title: "Office",
     items: [
       { tile: { bg: "#107C41", text: "X" }, name: "Microsoft Excel", logo: "/excel.svg", logoBg: true },
@@ -104,7 +115,7 @@ export default function Skills() {
             kicker="The software and methods behind the drawings, schedules and estimates"
           />
         </Reveal>
-        <div className="grid gap-5 lg:grid-cols-3">
+        <div className="grid gap-5 md:grid-cols-2">
           {groups.map((group, gi) => (
             <Reveal key={group.title} delay={gi * 0.08}>
               <div className="h-full rounded-2xl border border-line bg-card p-6 shadow-card sm:p-7">
