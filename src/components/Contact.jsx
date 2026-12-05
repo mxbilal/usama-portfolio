@@ -6,9 +6,9 @@ export default function Contact() {
   const year = new Date().getFullYear();
   return (
     <section id="contact" className="scroll-mt-24">
-      <div className="mx-auto max-w-6xl px-5 py-14 sm:px-8 sm:py-20">
+      <div className="mx-auto max-w-[88rem] px-5 py-14 sm:px-8 sm:py-20 lg:px-12">
         <Reveal>
-          <div className="relative overflow-hidden rounded-2xl bg-charcoal px-6 py-14 text-center sm:px-10 sm:py-20">
+          <div className="relative overflow-hidden rounded-2xl border border-white/10 bg-gradient-to-br from-[#133a6b] via-[#0f2a4d] to-[#0b1a33] px-6 py-14 text-center sm:px-10 sm:py-20">
             <div className="relative">
               <h2 className="font-display text-4xl font-semibold tracking-tight text-white sm:text-5xl">
                 Let's build something
@@ -20,7 +20,7 @@ export default function Contact() {
               </p>
               <a
                 href={`mailto:${profile.email}`}
-                className="mt-9 inline-flex items-center gap-2.5 rounded-lg bg-base px-7 py-4 font-medium text-ink transition-colors hover:bg-white sm:px-9"
+                className="mt-9 inline-flex items-center gap-2.5 rounded-lg bg-white px-7 py-4 font-medium text-[#0A1220] transition-colors hover:bg-sky-100 sm:px-9"
               >
                 <LuMail size={18} aria-hidden="true" />
                 <span className="break-all">{profile.email}</span>

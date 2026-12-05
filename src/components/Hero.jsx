@@ -27,16 +27,7 @@ const focus = [
 export default function Hero() {
   const reduce = useReducedMotion();
   return (
-    <section id="top" className="relative overflow-hidden bg-charcoal text-white">
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 opacity-60"
-        style={{
-          backgroundImage:
-            "linear-gradient(rgba(255,255,255,0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.05) 1px, transparent 1px)",
-          backgroundSize: "44px 44px",
-        }}
-      />
+    <section id="top" className="relative overflow-x-clip text-white">
       <motion.div
         aria-hidden="true"
         className="pointer-events-none absolute -right-24 -top-24 h-96 w-96 rounded-full bg-sky-500/25 blur-3xl"
@@ -49,7 +40,7 @@ export default function Hero() {
         animate={reduce ? {} : { x: [0, 28, 0], y: [0, -20, 0] }}
         transition={{ duration: 16, repeat: Infinity, ease: "easeInOut" }}
       />
-      <div className="relative mx-auto grid max-w-6xl items-center gap-14 px-5 pb-16 pt-14 sm:px-8 sm:pt-20 lg:grid-cols-[1.35fr_1fr] lg:pb-24">
+      <div className="relative mx-auto grid max-w-[88rem] items-center gap-14 px-5 pb-16 pt-14 sm:px-8 sm:pt-20 lg:px-12 lg:grid-cols-[1.35fr_1fr] lg:pb-24">
         <div>
           <motion.div
             custom={0}
@@ -67,7 +58,7 @@ export default function Hero() {
             initial="hidden"
             animate="show"
             variants={fade}
-            className="mt-6 font-display text-5xl font-extrabold leading-[1.05] tracking-tight text-white sm:text-6xl lg:text-7xl"
+            className="mt-6 font-display text-[2.1rem] font-extrabold leading-[1.05] tracking-tight text-white sm:whitespace-nowrap sm:text-5xl lg:text-6xl xl:text-[4.25rem]"
           >
             Engr.{" "}
             <span className="bg-gradient-to-r from-sky-300 to-blue-400 bg-clip-text text-transparent">
@@ -125,7 +116,7 @@ export default function Hero() {
           >
             <a
               href="#contact"
-              className="inline-flex items-center gap-2 rounded-lg bg-white px-7 py-3.5 font-medium text-ink transition-colors hover:bg-sky-100"
+              className="inline-flex items-center gap-2 rounded-lg bg-white px-7 py-3.5 font-medium text-[#0A1220] transition-colors hover:bg-sky-100"
             >
               Get in touch
               <LuArrowUpRight size={18} aria-hidden="true" />

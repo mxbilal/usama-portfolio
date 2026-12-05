@@ -90,7 +90,7 @@ const groups = [
 export default function Skills() {
   return (
     <section id="skills" className="scroll-mt-24">
-      <div className="mx-auto max-w-6xl px-5 py-14 sm:px-8 sm:py-20">
+      <div className="mx-auto max-w-[88rem] px-5 py-14 sm:px-8 sm:py-20 lg:px-12">
         <Reveal>
           <SectionHeading
             icon={LuWrench}

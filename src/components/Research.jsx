@@ -9,7 +9,7 @@ const statIcons = [LuGauge, LuRecycle, LuLayers];
 export default function Research() {
   return (
     <section id="research" className="scroll-mt-24">
-      <div className="mx-auto max-w-6xl px-5 py-14 sm:px-8 sm:py-20">
+      <div className="mx-auto max-w-[88rem] px-5 py-14 sm:px-8 sm:py-20 lg:px-12">
         <Reveal>
           <SectionHeading
             icon={LuFlaskConical}

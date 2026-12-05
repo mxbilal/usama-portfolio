@@ -14,9 +14,9 @@ export default function Header() {
 
   return (
     <header className="sticky top-0 z-50 border-b border-line/80 bg-base/85 backdrop-blur-md">
-      <div className="mx-auto flex max-w-6xl items-center justify-between px-5 py-4 sm:px-8">
+      <div className="mx-auto flex max-w-[88rem] items-center justify-between px-5 py-4 sm:px-8 lg:px-12">
         <a href="#top" className="flex items-center gap-2.5">
-          <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-ink text-white">
+          <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-amber text-[#0A1220]">
             <LuHardHat size={18} aria-hidden="true" />
           </span>
           <span className="font-display text-lg font-semibold tracking-tight text-ink">
@@ -31,7 +31,7 @@ export default function Header() {
           ))}
           <a
             href="#contact"
-            className="rounded-lg bg-ink px-5 py-2 text-sm font-medium text-white transition-colors hover:bg-amber-deep"
+            className="rounded-lg bg-white px-5 py-2 text-sm font-medium text-[#0A1220] transition-colors hover:bg-sky-100"
           >
             Contact
           </a>
