@@ -66,28 +66,6 @@ export const research = {
   },
 };
 
-export const skills = [
-  {
-    group: "Design & Analysis Software",
-    items: ["AutoCAD", "Revit", "ETABS", "SAP2000", "Primavera P6"],
-  },
-  {
-    group: "Planning & Estimation",
-    items: [
-      "Quantity take-off",
-      "BOQ preparation",
-      "Rate analysis",
-      "Cost estimation",
-      "WBS & resource planning",
-      "Bar bending schedules",
-    ],
-  },
-  {
-    group: "Office",
-    items: ["Microsoft Excel", "Word", "PowerPoint"],
-  },
-];
-
 export const education = [
   {
     period: "2022 — 2026",
@@ -101,7 +79,7 @@ export const education = [
     degree: "Diploma of Associate Engineer (DAE), Civil Technology",
     school: "Government College of Technology, Abbottabad",
     detail:
-      "Grade A  IBCC-attested as equivalent to HSSC (Pre-Engineering).",
+      "Grade A · IBCC-attested as equivalent to HSSC (Pre-Engineering).",
   },
   {
     period: "2019",

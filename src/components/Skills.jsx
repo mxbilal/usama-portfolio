@@ -15,8 +15,8 @@ import Reveal from "./Reveal.jsx";
 import { profile } from "../data.js";
 
 // Logo tile: brand colour + letters (used where no official icon is bundled).
-// To use an official logo image instead, put the file in public/logos/ and set
-// logo: "/logos/etabs.png" on that item below.
+// To use an official logo image instead, place the file in public/ and set
+// logo: "/etabs.png" (or "/logos/excel.png") on that item below.
 function Tile({ bg, text, size = 36 }) {
   return (
     <span
@@ -31,15 +31,21 @@ function Tile({ bg, text, size = 36 }) {
 
 function Logo({ item }) {
   const [failed, setFailed] = useState(false);
-  // If the logo file is not uploaded yet, fall back to the tile below.
+  // If the logo file fails to load, fall back to the tile below.
   if (item.logo && !failed) {
     return (
-      <img
-        src={item.logo}
-        alt=""
-        onError={() => setFailed(true)}
-        className="h-9 w-9 shrink-0 rounded-md object-contain"
-      />
+      <span
+        className={`flex h-9 w-9 shrink-0 items-center justify-center overflow-hidden rounded-md shadow-sm ring-1 ring-line ${
+          item.logoBg ? "bg-white p-0.5" : ""
+        }`}
+      >
+        <img
+          src={item.logo}
+          alt=""
+          onError={() => setFailed(true)}
+          className="h-full w-full object-contain"
+        />
+      </span>
     );
   }
   if (item.brandIcon) {
@@ -61,9 +67,9 @@ const groups = [
     items: [
       { brandIcon: SiAutocad, color: "#E51050", name: "AutoCAD" },
       { brandIcon: SiAutodeskrevit, color: "#186BFF", name: "Revit" },
-      { tile: { bg: "#1F3A5F", text: "ETABS" }, name: "ETABS", logo: "/logos/etabs.png" },
-      { tile: { bg: "#2B6CB0", text: "SAP" }, name: "SAP2000", logo: "/logos/sap2000.png" },
-      { tile: { bg: "#C74634", text: "P6" }, name: "Primavera P6", logo: "/logos/primavera.png" },
+      { tile: { bg: "#1F3A5F", text: "ETABS" }, name: "ETABS", logo: "/etabs.png", logoBg: true },
+      { tile: { bg: "#2B6CB0", text: "SAP" }, name: "SAP2000", logo: "/sap2000.jpg", logoBg: true },
+      { tile: { bg: "#C74634", text: "P6" }, name: "Primavera P6", logo: "/primavera.png" },
     ],
   },
   {
@@ -80,9 +86,9 @@ const groups = [
   {
     title: "Office",
     items: [
-      { tile: { bg: "#217346", text: "X" }, name: "Microsoft Excel", logo: "/logos/excel.png" },
-      { tile: { bg: "#2B579A", text: "W" }, name: "Microsoft Word", logo: "/logos/word.png" },
-      { tile: { bg: "#D24726", text: "P" }, name: "Microsoft PowerPoint", logo: "/logos/powerpoint.png" },
+      { tile: { bg: "#217346", text: "X" }, name: "Microsoft Excel" },
+      { tile: { bg: "#2B579A", text: "W" }, name: "Microsoft Word" },
+      { tile: { bg: "#D24726", text: "P" }, name: "Microsoft PowerPoint" },
     ],
   },
 ];

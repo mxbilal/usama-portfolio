@@ -149,7 +149,7 @@ export default function Hero() {
             <img
               src="/usama.jpg"
               alt="Portrait of Usama Alam"
-              className="relative w-full rounded-2xl border-4 border-white/90 object-cover shadow-lift"
+              className="relative aspect-square w-full rounded-2xl border-4 border-white/90 object-cover object-top shadow-lift"
             />
           </motion.div>
           <div className="absolute -bottom-5 left-1/2 flex -translate-x-1/2 items-center gap-2 whitespace-nowrap rounded-lg border border-line bg-card px-4 py-2.5 text-sm font-medium text-ink shadow-card">

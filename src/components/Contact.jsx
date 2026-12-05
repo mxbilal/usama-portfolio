@@ -26,10 +26,13 @@ export default function Contact() {
                 <span className="break-all">{profile.email}</span>
               </a>
               <div className="mt-8 flex flex-wrap items-center justify-center gap-x-8 gap-y-3 text-sm text-white/70">
-                <span className="inline-flex items-center gap-2">
+                <a
+                  href={`tel:${profile.phone.replace(/\s+/g, "")}`}
+                  className="inline-flex items-center gap-2 transition-colors hover:text-white"
+                >
                   <LuPhone size={16} className="text-amber" aria-hidden="true" />
                   {profile.phone}
-                </span>
+                </a>
                 <span className="inline-flex items-center gap-2">
                   <LuMapPin size={16} className="text-amber" aria-hidden="true" />
                   {profile.location}
