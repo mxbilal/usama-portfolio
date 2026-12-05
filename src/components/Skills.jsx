@@ -1,34 +1,69 @@
 import {
   LuWrench,
-  LuDraftingCompass,
-  LuBuilding2,
-  LuLayers,
-  LuActivity,
-  LuCalendarRange,
   LuRuler,
   LuClipboardList,
   LuTrendingUp,
   LuCalculator,
   LuNetwork,
   LuListChecks,
-  LuFileSpreadsheet,
-  LuFileText,
-  LuPresentation,
   LuLanguages,
 } from "react-icons/lu";
+import { useState } from "react";
+import { SiAutocad, SiAutodeskrevit } from "react-icons/si";
 import SectionHeading from "./SheetHeading.jsx";
 import Reveal from "./Reveal.jsx";
 import { profile } from "../data.js";
+
+// Logo tile: brand colour + letters (used where no official icon is bundled).
+// To use an official logo image instead, put the file in public/logos/ and set
+// logo: "/logos/etabs.png" on that item below.
+function Tile({ bg, text, size = 36 }) {
+  return (
+    <span
+      className="flex shrink-0 items-center justify-center rounded-md font-display font-bold text-white"
+      style={{ background: bg, width: size, height: size, fontSize: text.length > 2 ? 11 : 17 }}
+      aria-hidden="true"
+    >
+      {text}
+    </span>
+  );
+}
+
+function Logo({ item }) {
+  const [failed, setFailed] = useState(false);
+  // If the logo file is not uploaded yet, fall back to the tile below.
+  if (item.logo && !failed) {
+    return (
+      <img
+        src={item.logo}
+        alt=""
+        onError={() => setFailed(true)}
+        className="h-9 w-9 shrink-0 rounded-md object-contain"
+      />
+    );
+  }
+  if (item.brandIcon) {
+    const I = item.brandIcon;
+    return (
+      <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-md bg-white shadow-sm ring-1 ring-line">
+        <I size={22} color={item.color} aria-hidden="true" />
+      </span>
+    );
+  }
+  if (item.tile) return <Tile bg={item.tile.bg} text={item.tile.text} />;
+  const I = item.icon;
+  return <I size={18} className="shrink-0 text-amber-deep" aria-hidden="true" />;
+}
 
 const groups = [
   {
     title: "Design & Analysis",
     items: [
-      { icon: LuDraftingCompass, name: "AutoCAD" },
-      { icon: LuBuilding2, name: "Revit" },
-      { icon: LuLayers, name: "ETABS" },
-      { icon: LuActivity, name: "SAP2000" },
-      { icon: LuCalendarRange, name: "Primavera P6" },
+      { brandIcon: SiAutocad, color: "#E51050", name: "AutoCAD" },
+      { brandIcon: SiAutodeskrevit, color: "#186BFF", name: "Revit" },
+      { tile: { bg: "#1F3A5F", text: "ETABS" }, name: "ETABS", logo: "/logos/etabs.png" },
+      { tile: { bg: "#2B6CB0", text: "SAP" }, name: "SAP2000", logo: "/logos/sap2000.png" },
+      { tile: { bg: "#C74634", text: "P6" }, name: "Primavera P6", logo: "/logos/primavera.png" },
     ],
   },
   {
@@ -45,9 +80,9 @@ const groups = [
   {
     title: "Office",
     items: [
-      { icon: LuFileSpreadsheet, name: "Microsoft Excel" },
-      { icon: LuFileText, name: "Word" },
-      { icon: LuPresentation, name: "PowerPoint" },
+      { tile: { bg: "#217346", text: "X" }, name: "Microsoft Excel", logo: "/logos/excel.png" },
+      { tile: { bg: "#2B579A", text: "W" }, name: "Microsoft Word", logo: "/logos/word.png" },
+      { tile: { bg: "#D24726", text: "P" }, name: "Microsoft PowerPoint", logo: "/logos/powerpoint.png" },
     ],
   },
 ];
@@ -76,7 +111,7 @@ export default function Skills() {
                       key={item.name}
                       className="flex items-center gap-3 rounded-lg bg-base px-4 py-3 text-[15px] text-ink transition-colors hover:bg-amber-soft"
                     >
-                      <item.icon size={18} className="shrink-0 text-amber-deep" aria-hidden="true" />
+                      <Logo item={item} />
                       {item.name}
                     </li>
                   ))}

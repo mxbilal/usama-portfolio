@@ -27,16 +27,25 @@ const focus = [
 export default function Hero() {
   const reduce = useReducedMotion();
   return (
-    <section id="top" className="relative overflow-hidden">
+    <section id="top" className="relative overflow-hidden bg-charcoal text-white">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 opacity-60"
+        style={{
+          backgroundImage:
+            "linear-gradient(rgba(255,255,255,0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.05) 1px, transparent 1px)",
+          backgroundSize: "44px 44px",
+        }}
+      />
       <motion.div
         aria-hidden="true"
-        className="pointer-events-none absolute -right-24 -top-24 h-96 w-96 rounded-full bg-amber/15 blur-3xl"
+        className="pointer-events-none absolute -right-24 -top-24 h-96 w-96 rounded-full bg-sky-500/25 blur-3xl"
         animate={reduce ? {} : { x: [0, -30, 0], y: [0, 24, 0] }}
         transition={{ duration: 14, repeat: Infinity, ease: "easeInOut" }}
       />
       <motion.div
         aria-hidden="true"
-        className="pointer-events-none absolute -left-24 bottom-0 h-80 w-80 rounded-full bg-amber/10 blur-3xl"
+        className="pointer-events-none absolute -left-24 bottom-0 h-80 w-80 rounded-full bg-blue-500/20 blur-3xl"
         animate={reduce ? {} : { x: [0, 28, 0], y: [0, -20, 0] }}
         transition={{ duration: 16, repeat: Infinity, ease: "easeInOut" }}
       />
@@ -47,7 +56,7 @@ export default function Hero() {
             initial="hidden"
             animate="show"
             variants={fade}
-            className="inline-flex items-center gap-2 rounded-full border border-amber/30 bg-amber-soft px-4 py-1.5 text-sm font-medium text-amber-deep"
+            className="inline-flex items-center gap-2 rounded-full border border-sky-300/30 bg-white/10 px-4 py-1.5 text-sm font-medium text-sky-200"
           >
             <LuBadgeCheck size={16} aria-hidden="true" />
             PEC Registered Engineer
@@ -58,23 +67,32 @@ export default function Hero() {
             initial="hidden"
             animate="show"
             variants={fade}
-            className="mt-6 font-display text-5xl font-semibold leading-[1.06] tracking-tight text-ink sm:text-6xl lg:text-7xl"
+            className="mt-6 font-display text-5xl font-extrabold leading-[1.05] tracking-tight text-white sm:text-6xl lg:text-7xl"
           >
-            Building what
-            <br />
-            lasts, costing
-            <br />
-            it right
+            Engr.{" "}
+            <span className="bg-gradient-to-r from-sky-300 to-blue-400 bg-clip-text text-transparent">
+              Usama Alam
+            </span>
           </motion.h1>
+
+          <motion.h2
+            custom={1.5}
+            initial="hidden"
+            animate="show"
+            variants={fade}
+            className="mt-4 font-display text-xl font-medium text-white/85 sm:text-2xl"
+          >
+            Building what lasts, costing it right
+          </motion.h2>
 
           <motion.p
             custom={2}
             initial="hidden"
             animate="show"
             variants={fade}
-            className="mt-6 max-w-xl text-lg leading-relaxed text-slate"
+            className="mt-5 max-w-xl text-lg leading-relaxed text-white/70"
           >
-            I'm <span className="font-semibold text-ink">Usama Alam</span>, a civil
+            I'm <span className="font-semibold text-white">Usama Alam</span>, a civil
             engineer from COMSATS University Islamabad with trainee experience on
             live construction projects and published research on cementless paving
             materials.
@@ -90,9 +108,9 @@ export default function Hero() {
             {focus.map((f) => (
               <span
                 key={f.label}
-                className="inline-flex items-center gap-2 rounded-lg border border-line bg-card px-4 py-2 text-sm font-medium text-ink"
+                className="inline-flex items-center gap-2 rounded-lg border border-white/15 bg-white/10 px-4 py-2 text-sm font-medium text-white"
               >
-                <f.icon size={16} className="text-amber-deep" aria-hidden="true" />
+                <f.icon size={16} className="text-sky-300" aria-hidden="true" />
                 {f.label}
               </span>
             ))}
@@ -107,14 +125,14 @@ export default function Hero() {
           >
             <a
               href="#contact"
-              className="inline-flex items-center gap-2 rounded-lg bg-ink px-7 py-3.5 font-medium text-white transition-colors hover:bg-amber-deep"
+              className="inline-flex items-center gap-2 rounded-lg bg-white px-7 py-3.5 font-medium text-ink transition-colors hover:bg-sky-100"
             >
               Get in touch
               <LuArrowUpRight size={18} aria-hidden="true" />
             </a>
             <a
               href="#research"
-              className="inline-flex items-center gap-2 rounded-lg border border-ink/15 bg-card px-7 py-3.5 font-medium text-ink transition-colors hover:border-amber-deep hover:text-amber-deep"
+              className="inline-flex items-center gap-2 rounded-lg border border-white/25 px-7 py-3.5 font-medium text-white transition-colors hover:border-sky-300 hover:text-sky-200"
             >
               See the research
             </a>
@@ -129,7 +147,7 @@ export default function Hero() {
         >
           <div
             aria-hidden="true"
-            className="absolute -inset-3 animate-spinSlow rounded-[1.6rem] bg-[conic-gradient(from_0deg,#1F5FA8,transparent_40%,#1F5FA8_60%,transparent)] opacity-40 blur-md"
+            className="absolute -inset-3 animate-spinSlow rounded-[1.6rem] bg-[conic-gradient(from_0deg,#38bdf8,transparent_40%,#3b82f6_60%,transparent)] opacity-60 blur-md"
           />
           <motion.div
             animate={reduce ? {} : { y: [0, -10, 0] }}
@@ -140,7 +158,7 @@ export default function Hero() {
             <img
               src="/usama.jpg"
               alt="Portrait of Usama Alam"
-              className="relative w-full rounded-2xl border-4 border-white object-cover shadow-lift"
+              className="relative w-full rounded-2xl border-4 border-white/90 object-cover shadow-lift"
             />
           </motion.div>
           <div className="absolute -bottom-5 left-1/2 flex -translate-x-1/2 items-center gap-2 whitespace-nowrap rounded-lg border border-line bg-card px-4 py-2.5 text-sm font-medium text-ink shadow-card">
